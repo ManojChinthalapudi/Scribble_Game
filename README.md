@@ -23,6 +23,26 @@ stack a small crowd bonus, and a clean sweep adds 100.
 All rules live in `backend/src/main/java/com/scribble/game/Scoring.java` and are exposed at `GET /api/scoring`
 so the UI never drifts from the server.
 
+## Our link
+
+| Where | Link |
+| --- | --- |
+| On this PC | `http://localhost:8080` |
+| Same Wi‑Fi | `http://<your-LAN-IP>:8080/?room=CODE` (find the IP with `ipconfig`) |
+| WhatsApp / anywhere | Run `share-online.cmd` and copy the `https://....trycloudflare.com` URL it prints, then open it and click **WhatsApp ↗** to send the final `?room=CODE` link |
+
+**There is no permanent public URL with this setup.** Cloudflare quick tunnels are temporary: the address changes every run and stops working when you close the tunnel (Ctrl+C) or the PC/session shuts down. The earlier test link `https://finish-product-dressing-paperbacks.trycloudflare.com` has expired.
+
+To get a fresh shareable link:
+
+```powershell
+.\share-online.cmd
+# copy: https://random-name.trycloudflare.com
+# open it in your browser → create room → click "Share on WhatsApp"
+```
+
+The WhatsApp button automatically uses the URL you are currently visiting, so it will include the public address and your room code.
+
 ## Quick start (Windows)
 
 1. Install **Java 17+** and **Node.js 18+**.
@@ -74,8 +94,7 @@ Dev UI is at <http://localhost:5173>. For a single LAN URL, use `npm run build` 
 - Players take turns drawing. The drawer sees the secret word; everyone else sees `___ ___`.
 - Type guesses into the chat. Press **Enter** to send. One correct guess per player per round.
 - Hints reveal letters at halfway and three-quarters of the timer.
-- The round ends when time runs out, everyone guesses, the drawer skips out of skips and leaves, or the
-  host presses **Next round**.
+- The round ends when time runs out, everyone guesses, the drawer leaves, or the host presses **Next round**.
 - **Look scoring rules** in the top bar at any time.
 
 Refreshing the page reconnects you to the same room using a player id stored in your browser.
